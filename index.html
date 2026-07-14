@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LIFE OS" />
+  <title>LIFE OS</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL DASHBOARD</p>
+        <h1>LIFE OS</h1>
+      </div>
+      <button class="icon-button" id="settingsButton" aria-label="設定">⚙︎</button>
+    </header>
+
+    <section class="hero-card glass">
+      <div class="hero-copy">
+        <p id="greeting">おはよう、響</p>
+        <p class="date" id="todayLabel"></p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-ring" id="progressRing" aria-label="今日の達成率">
+          <div class="progress-ring-inner">
+            <strong id="progressValue">0%</strong>
+            <span>Today</span>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span>🔥 連続記録</span>
+            <strong><span id="streakValue">0</span>日</strong>
+          </div>
+          <div class="stat">
+            <span>完了</span>
+            <strong><span id="doneValue">0</span>/<span id="totalValue">0</span></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="level-card glass">
+      <div class="level-head">
+        <div>
+          <span class="muted">CURRENT LEVEL</span>
+          <h2>Lv.<span id="levelValue">1</span></h2>
+        </div>
+        <strong><span id="xpValue">0</span> / <span id="xpGoalValue">100</span> XP</strong>
+      </div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+    </section>
+
+    <section class="section-head">
+      <div>
+        <p class="eyebrow">TODAY'S MISSIONS</p>
+        <h2>今日の習慣</h2>
+      </div>
+      <button class="add-button" id="openAddModal">＋</button>
+    </section>
+
+    <section class="habit-list" id="habitList"></section>
+
+    <section class="quote-card glass">
+      <span>今日のテーマ</span>
+      <p id="quoteText">昨日の自分より、1%前へ。</p>
+    </section>
+
+    <div class="bottom-space"></div>
+  </main>
+
+  <nav class="tabbar glass">
+    <button class="tab active"><span>⌂</span><small>Home</small></button>
+    <button class="tab" disabled><span>◫</span><small>Calendar</small></button>
+    <button class="tab" disabled><span>⌁</span><small>Stats</small></button>
+    <button class="tab" id="tabSettings"><span>⚙︎</span><small>Settings</small></button>
+  </nav>
+
+  <dialog id="habitDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">NEW HABIT</p>
+          <h2>習慣を追加</h2>
+        </div>
+        <button value="cancel" class="close-button" aria-label="閉じる">×</button>
+      </div>
+
+      <label>
+        習慣名
+        <input id="habitNameInput" maxlength="30" placeholder="例：読書30分" />
+      </label>
+
+      <label>
+        アイコン
+        <select id="habitIconInput">
+          <option>🌅</option>
+          <option>💧</option>
+          <option>🏋️</option>
+          <option>📖</option>
+          <option>🧘</option>
+          <option>🚶</option>
+          <option>📝</option>
+          <option>🌙</option>
+          <option>🧠</option>
+          <option>✅</option>
+        </select>
+      </label>
+
+      <label>
+        獲得XP
+        <input id="habitXpInput" type="number" min="1" max="100" value="10" />
+      </label>
+
+      <button type="button" class="primary-button" id="addHabitButton">追加する</button>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">SETTINGS</p>
+          <h2>設定</h2>
+        </div>
+        <button value="cancel" class="close-button" aria-label="閉じる">×</button>
+      </div>
+
+      <label>
+        表示名
+        <input id="displayNameInput" maxlength="20" placeholder="響" />
+      </label>
+
+      <label>
+        今日のテーマ
+        <input id="quoteInput" maxlength="50" placeholder="昨日の自分より、1%前へ。" />
+      </label>
+
+      <button type="button" class="primary-button" id="saveSettingsButton">保存する</button>
+      <button type="button" class="danger-button" id="resetButton">データを初期化</button>
+    </form>
+  </dialog>
+
+  <template id="habitTemplate">
+    <article class="habit-card glass">
+      <button class="habit-check" aria-label="習慣を完了"></button>
+      <div class="habit-icon"></div>
+      <div class="habit-copy">
+        <h3></h3>
+        <p><span class="xp-label"></span> XP</p>
+      </div>
+      <button class="delete-button" aria-label="削除">×</button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
