@@ -1,0 +1,18 @@
+{
+  "name": "LIFE OS",
+  "short_name": "LIFE OS",
+  "description": "自分専用の生活習慣ダッシュボード",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090f",
+  "theme_color": "#09090f",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
